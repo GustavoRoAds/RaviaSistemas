@@ -51,6 +51,7 @@ try {
              SELECT p.id, p.nome, p.categoria, p.ativo,
                     fn_estoque(p.id) AS estoque
              FROM produto p
+             WHERE p.ativo = 1
          ) AS estoque_calculado
          WHERE estoque_calculado.estoque <= 3
          ORDER BY estoque_calculado.estoque ASC, estoque_calculado.nome ASC'
@@ -71,7 +72,8 @@ try {
             COUNT(*) AS quantidade_vendas
          FROM venda
          WHERE data_venda >= :inicio_dia
-           AND data_venda < :inicio_proximo_dia'
+           AND data_venda < :inicio_proximo_dia
+           AND situacao = \'ATIVA\''
     );
 
     $inicioDia = $agora->setTime(0, 0, 0);

@@ -1,6 +1,14 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+session_start();
+
+if (empty($_SESSION['usuario_id'])) {
+    http_response_code(401);
+    echo json_encode(['erro' => 'Sessão expirada']);
+    exit;
+}
+
 require_once __DIR__ . '/../../config/conexao.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
@@ -21,7 +29,7 @@ switch ($metodo) {
             $stmt = $pdo->prepare("
                 SELECT id, nome
                 FROM produto
-                WHERE id = :id
+                WHERE id = :id AND ativo = 1
             ");
 
             $stmt->execute([':id' => $id]);
@@ -29,7 +37,7 @@ switch ($metodo) {
 
             if (!$produto) {
                 http_response_code(404);
-                echo json_encode(['erro' => 'Produto não encontrado']);
+                echo json_encode(['erro' => 'Produto não encontrado ou inativo']);
                 break;
             }
 

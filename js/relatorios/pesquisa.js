@@ -8,13 +8,13 @@
       detail: "cpf",
     },
     produto: {
-      url: BASE + "/api/produto/produtos.php?busca=",
+      url: BASE + "/api/produto/produtos.php?situacao=todos&busca=",
       id: "id",
       label: "nome",
       detail: "categoria",
     },
     funcionario: {
-      url: BASE + "/api/funcionario/funcionario.php?busca=",
+      url: BASE + "/api/funcionario/funcionario.php?situacao=todos&busca=",
       id: "id",
       label: "nome",
       detail: "",

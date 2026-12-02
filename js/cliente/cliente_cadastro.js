@@ -238,13 +238,13 @@ async function excluirCliente() {
   const mensagem = document.getElementById("mensagem");
 
   if (!codigo) {
-    Notificacao.atencao("Informe o código do cliente para excluir");
+    Notificacao.atencao("Informe o código do cliente para inativar");
     return;
   }
 
   const salvar = await mostrarConfirmacao({
-    titulo: "Excluir",
-    mensagem: "Tem certeza que deseja excluir este cliente?",
+    titulo: "Inativar",
+    mensagem: "Tem certeza que deseja inativar este cliente?",
     textoSim: "Sim",
     textoNao: "Não",
     focoInicial: "nao",
@@ -259,7 +259,7 @@ async function excluirCliente() {
       )
       .then(({ ok, dados }) => {
         if (!ok) {
-          Notificacao.erro(dados.erro || "Erro ao excluir cliente");
+          Notificacao.erro(dados.erro || "Erro ao inativar cliente");
           return;
         }
 

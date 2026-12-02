@@ -192,7 +192,7 @@ function preencherFormularioProduto(produto) {
 function definirModoEdicaoProduto(ativo) {
   modoEdicaoProduto = ativo;
   campoIdProduto.readOnly = ativo;
-  botaoExcluirProduto.textContent = "Excluir";
+  botaoExcluirProduto.textContent = "Inativar";
   botaoExcluirProduto.classList.remove("reativar");
 
   document.querySelector(".prod-topo h1").textContent = ativo
@@ -384,14 +384,14 @@ async function excluirProduto() {
   const codigo = campoIdProduto.value.trim();
 
   if (!/^\d+$/.test(codigo) || Number(codigo) <= 0) {
-    Notificacao.atencao("Informe o código do produto para excluir");
+    Notificacao.atencao("Informe o código do produto para Inativar");
     return;
   }
 
   // Um código digitado manualmente também pode ser excluído, desde que exista.
   const confirmado = await mostrarConfirmacao({
     titulo: "Excluir",
-    mensagem: "Tem certeza que deseja excluir este produto?",
+    mensagem: "Tem certeza que deseja Inativar este produto?",
     textoSim: "Sim",
     textoNao: "Não",
     focoInicial: "nao",
@@ -411,7 +411,7 @@ async function excluirProduto() {
     const dados = await resposta.json();
 
     if (!resposta.ok || dados.erro) {
-      Notificacao.erro(dados.erro || "Erro ao excluir produto");
+      Notificacao.erro(dados.erro || "Erro ao inativar produto");
       return;
     }
 

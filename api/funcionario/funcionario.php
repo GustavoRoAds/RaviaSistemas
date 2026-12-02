@@ -182,5 +182,23 @@ try {
 } catch (PDOException $e) {
     error_log($e->getMessage());
     http_response_code(500);
-    echo json_encode(["erro" => "Erro ao salvar ou consultar funcionário no banco de dados.", "detalhe" => "Consulte o log do servidor."], JSON_UNESCAPED_UNICODE);
+    // echo json_encode(["erro" => "Erro ao salvar ou consultar funcionário no banco de dados.", "detalhe" => "Consulte o log do servidor."], JSON_UNESCAPED_UNICODE);
+
+    
+   if ($e->getCode() == '23000' &&
+        strpos($e->getMessage(), 'uk_funcionario_cpf') !== false) {
+
+        http_response_code(409);
+
+        echo json_encode([
+            'erro' => 'Este CPF já está cadastrado em outro funcionário.'
+        ], JSON_UNESCAPED_UNICODE);
+
+    } else {
+        http_response_code(500);
+
+        echo json_encode([
+            'erro' => 'Erro ao salvar ou consultar funcionário no banco de dados.'
+        ], JSON_UNESCAPED_UNICODE);
+    }
 }

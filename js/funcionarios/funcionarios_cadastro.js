@@ -293,7 +293,7 @@ async function excluirFuncionario() {
   const codigo = codigoInput.value.trim();
 
   if (!codigo) {
-    notificar("atencao", "Informe o código do funcionário para excluir.");
+    notificar("atencao", "Informe o código do funcionário para inativar.");
     return;
   }
 
@@ -301,15 +301,15 @@ async function excluirFuncionario() {
 
   if (typeof window.mostrarConfirmacao === "function") {
     confirmado = await window.mostrarConfirmacao({
-      titulo: "Excluir funcionário",
-      mensagem: "Tem certeza que deseja excluir este funcionário?",
+      titulo: "Inativar funcionário",
+      mensagem: "Tem certeza que deseja inativar este funcionário?",
       textoSim: "Sim",
       textoNao: "Não",
       focoInicial: "nao",
     });
   } else {
     confirmado = window.confirm(
-      "Tem certeza que deseja excluir este funcionário?",
+      "Tem certeza que deseja inativar este funcionário?",
     );
   }
 
@@ -325,14 +325,14 @@ async function excluirFuncionario() {
     const dados = await resposta.json();
 
     if (!resposta.ok || dados.erro) {
-      notificar("erro", dados.erro || "Erro ao excluir funcionário.");
+      notificar("erro", dados.erro || "Erro ao inativar funcionário.");
       return;
     }
 
-    notificar("sucesso", "Funcionário excluído com sucesso.");
+    notificar("sucesso", "Funcionário inativado com sucesso.");
     limpandoCampos();
   } catch (erro) {
-    console.error("Erro ao excluir funcionário:", erro);
+    console.error("Erro ao inativar funcionário:", erro);
     notificar("erro", "Não foi possível conectar ao servidor.");
   }
 }

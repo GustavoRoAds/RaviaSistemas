@@ -112,7 +112,7 @@ $funcionario_id = $_GET['id'] ?? null;
         </button>
 
         <button type="button" class="botao-excluir" id="excluir" hidden>
-            Excluir
+            Inativar
         </button>
     </div>
 

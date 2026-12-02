@@ -111,7 +111,7 @@ require __DIR__ . '/../../includes/header_app.php';
             </button>
 
             <button type="button" class="botao-excluir-produto" id="prod-btn-excluir">
-                Excluir
+                Inativar
             </button>
         </div>
     </div>
